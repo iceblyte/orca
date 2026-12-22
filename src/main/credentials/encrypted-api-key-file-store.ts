@@ -1,3 +1,4 @@
+import { getOrcaHomeDir } from '../distribution/orca-home-dir'
 import type { BigIntStats } from 'node:fs'
 import { getSecretStore } from '../../shared/secure-storage/secret-store'
 import { readFile, rm, stat } from 'node:fs/promises'
@@ -7,7 +8,6 @@ import {
   inCredentialFileOrder,
   stageCredentialFile
 } from './credential-file-io'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { isUnreadableError } from '../../shared/secure-storage/secure-file'
 import type { SecretAtRestProtection } from '../../shared/secure-storage/secret-at-rest-protection'
@@ -50,7 +50,7 @@ export function createEncryptedApiKeyFileStore({
   }
 
   function getOrcaDir(): string {
-    return join(homedir(), '.orca')
+    return join(getOrcaHomeDir())
   }
 
   function getApiKeyPath(): string {

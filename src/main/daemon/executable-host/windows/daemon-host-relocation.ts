@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { access, mkdir, readdir } from 'node:fs/promises'
 import { join, win32 as winPath } from 'node:path'
 import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
+import { isPortableDistribution } from '../../../distribution/install-kind'
 import { renameWithWindowsRetry } from '../../../filesystem/windows-rename-retry'
 import { currentBuildFingerprint, observedEntrySourcePath } from './daemon-host-observed-builds'
 import { removeDaemonHostTree } from './daemon-host-tree-walk'
@@ -113,6 +114,9 @@ function userDataProfileKey(userDataPath: string): string {
 /** This profile's mirror root; the only tree its prune may reclaim. */
 export function getDaemonHostRootDir(): string {
   const userDataPath = getAppEnvironment().getPath('userData')
+  if (isPortableDistribution()) {
+    return join(userDataPath, HOST_SUBDIR)
+  }
   const localAppData = process.env.LOCALAPPDATA
   if (typeof localAppData === 'string' && localAppData.length > 0) {
     return join(

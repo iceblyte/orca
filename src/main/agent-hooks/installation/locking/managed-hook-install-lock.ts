@@ -1,5 +1,7 @@
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { isPortableDistribution } from '../../../distribution/install-kind'
+import { getOrcaHomeDir } from '../../../distribution/orca-home-dir'
 import { setTimeout as delay } from 'node:timers/promises'
 import { removeManagedHookLock } from './managed-hook-lock-claims'
 import {
@@ -49,7 +51,7 @@ async function acquireInstallLock(
   suppliedHostIdentity?: string,
   waitTimeoutMs = LOCK_WAIT_TIMEOUT_MS
 ): Promise<() => Promise<void>> {
-  const lockParent = join(home, '.orca')
+  const lockParent = isPortableDistribution() ? getOrcaHomeDir() : join(home, '.orca')
   const lockPath = join(lockParent, 'managed-hook-install.lock')
   await mkdir(lockParent, { recursive: true })
   const hostIdentity = suppliedHostIdentity ?? (await readManagedHookHostIdentity())

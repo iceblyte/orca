@@ -15,6 +15,7 @@ import {
 import { isAppImageStableLauncherReady } from './appimage/appimage-stable-launcher'
 import { CliPathRegistration } from './command-paths/cli-path-registration'
 import { removeLinuxBareOrcaDispatcher } from './launchers/linux-bare-orca-dispatcher'
+import { isPortableDistribution } from '../distribution/install-kind'
 
 export class CliInstaller extends CliPathRegistration {
   isAppImageRegistrationOwnedBySibling(status: CliInstallStatus): boolean {
@@ -31,6 +32,23 @@ export class CliInstaller extends CliPathRegistration {
   }
 
   async getStatus(): Promise<CliInstallStatus> {
+    if (isPortableDistribution()) {
+      return {
+        platform: this.platform,
+        commandName: this.commandName,
+        commandPath: null,
+        pathDirectory: null,
+        pathConfigured: false,
+        launcherPath: null,
+        installMethod: null,
+        supported: false,
+        state: 'unsupported',
+        currentTarget: null,
+        unsupportedReason: 'portable_distribution',
+        detail:
+          'CLI PATH registration is disabled in portable and Scoop builds because it writes the Windows user PATH registry. Use resources\\bin\\orca.exe from the app folder instead.'
+      }
+    }
     const defaultSpec = this.resolveInstallSpec()
     if (!defaultSpec) {
       return {

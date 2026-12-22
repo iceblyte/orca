@@ -1,4 +1,5 @@
 import type { App } from 'electron'
+import { isPortableDistribution } from '../../distribution/install-kind'
 
 /**
  * Registers `orca://` with Windows, which NSIS installs leave unregistered; macOS reads it from
@@ -10,6 +11,9 @@ export function registerOrcaProtocolClient(
   options: { platform: NodeJS.Platform; desktopLaunch: boolean }
 ): boolean {
   if (options.platform !== 'win32' || !app.isPackaged || !options.desktopLaunch) {
+    return false
+  }
+  if (isPortableDistribution()) {
     return false
   }
   if (app.isDefaultProtocolClient('orca')) {

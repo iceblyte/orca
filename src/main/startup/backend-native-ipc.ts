@@ -44,6 +44,7 @@ import {
   UPDATER_IPC_CHANNELS
 } from '../updater/lifecycle/updater-ipc-handlers'
 import { applyAutomaticUpdatesSetting } from '../updater/updater-service-slot'
+import { isPortableDistribution } from '../distribution/install-kind'
 import { mainProcessState as state } from './main-process-state'
 
 export type RegisterBackendNativeIpcOptions = {
@@ -131,7 +132,9 @@ export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOption
   const initialSettings = nativeSettings.getSettings()
   const createKeybindings = (settings = initialSettings) =>
     new KeybindingService({
-      homePath: options.homePath ?? app.getPath('home'),
+      homePath:
+        options.homePath ??
+        (isPortableDistribution() ? app.getPath('userData') : app.getPath('home')),
       getLegacyOverrides: () => nativeSettings.getSettings().keybindings,
       legacyTabSwitchDefaults: settings.tabSwitchKeybindingSeed === 'legacy',
       legacySearchDefaults:
