@@ -246,6 +246,25 @@ brew upgrade --cask stablyai/orca/orca
 yay -S stably-orca-bin
 ```
 
+### Windows 便携版与 Scoop（iceblyte fork）
+
+本 fork 的 [`portable-windows`](https://github.com/iceblyte/orca/tree/portable-windows) 分支将应用数据保存在程序目录（或 Scoop 的 `persist` 目录）内，并跳过 `orca://` 协议与 Windows 用户 `PATH` 注册。便携版不在上游 SignPath 签名范围内。
+
+- **便携 zip（解压即用）：** 下载 [orca-v1.4.318-windows-x64.zip](https://github.com/iceblyte/portable-releases/releases/download/orca-v1.4.318/orca-v1.4.318-windows-x64.zip)（校验值见 [SHA256SUMS.txt](https://github.com/iceblyte/portable-releases/releases/download/orca-v1.4.318/SHA256SUMS.txt)），解压后运行 `Orca.exe`。数据保存在可执行文件旁的 `data\` 中，删除该文件夹即可移除应用及其数据。内置“检查更新”会从 [portable-releases](https://github.com/iceblyte/portable-releases) 下载新版本。
+- **Scoop：**
+
+  ```powershell
+  scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+  scoop install iceblyte/orca
+  scoop update orca
+  ```
+
+  数据保存在 `%USERPROFILE%\scoop\persist\orca\data`，会创建 `Scoop Apps\Orca.lnk` 快捷方式；内置检查更新检测到 Scoop 安装后只提示执行 `scoop update orca`，不会自行下载。
+
+- **自行构建：** 安装依赖后执行 `pnpm run build:win:portable`（依次运行 release 构建、`electron-builder --win --dir` 与 `scripts/package-portable.mjs`）。
+- Orca 没有开机自启选项，因此本 fork 未新增相关功能。
+- 源码与溯源信息：[iceblyte/orca](https://github.com/iceblyte/orca/tree/portable-windows) · [PROVENANCE.md](https://github.com/iceblyte/portable-releases/blob/main/apps/orca/PROVENANCE.md)
+
 ### 移动 Companion 应用 — iOS、Android
 
 与桌面应用配对，用手机监控并指挥你的智能体。

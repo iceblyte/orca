@@ -296,6 +296,25 @@ brew install --cask stablyai/orca/orca@rc
 yay -S stably-orca-bin
 ```
 
+### Windows portable & Scoop (iceblyte fork)
+
+This fork's [`portable-windows`](https://github.com/iceblyte/orca/tree/portable-windows) branch keeps app data inside the app folder (or Scoop's `persist` directory) and skips `orca://` protocol and Windows user `PATH` registration. Portable builds are not covered by the upstream SignPath signing.
+
+- **Portable zip (no installer):** download [orca-v1.4.318-windows-x64.zip](https://github.com/iceblyte/portable-releases/releases/download/orca-v1.4.318/orca-v1.4.318-windows-x64.zip) (SHA-256 in [SHA256SUMS.txt](https://github.com/iceblyte/portable-releases/releases/download/orca-v1.4.318/SHA256SUMS.txt)), extract it, and run `Orca.exe`. Data is stored in `data\` beside the executable; delete the folder to remove the app and its data. Built-in **Check for Updates** downloads new builds from [portable-releases](https://github.com/iceblyte/portable-releases).
+- **Scoop:**
+
+  ```powershell
+  scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+  scoop install iceblyte/orca
+  scoop update orca
+  ```
+
+  Data is stored in `%USERPROFILE%\scoop\persist\orca\data`, a `Scoop Apps\Orca.lnk` shortcut is created, and the in-app update check asks you to run `scoop update orca` instead of downloading.
+
+- **Build it yourself:** `pnpm run build:win:portable` (runs the release build, `electron-builder --win --dir`, and `scripts/package-portable.mjs`).
+- Orca has no start-at-login option, so this fork adds none.
+- Source and provenance: [iceblyte/orca](https://github.com/iceblyte/orca/tree/portable-windows) · [PROVENANCE.md](https://github.com/iceblyte/portable-releases/blob/main/apps/orca/PROVENANCE.md)
+
 ### Mobile App — iOS, Android
 
 Pair with your desktop app to monitor and steer your agents from your phone.
