@@ -7,6 +7,7 @@ import {
   UPDATER_FAILURE_COPY,
   type UpdaterFailureCode
 } from '../../../../shared/updater/updater-failure-copy'
+import { DISTRIBUTION_FAILURE_COPY } from './distribution-failure-copy'
 
 const CHANNEL_LABELS: Record<ReleaseChannel, (t: Translate) => string> = {
   stable: (t) => t('auto.components.settings.ReleaseChannelSection.stableLabel', 'Stable'),
@@ -26,6 +27,7 @@ type CountParam = (name: string) => number | null
 
 // null = required params missing; caller shows the host's English message.
 const COPY: Record<UpdaterFailureCode, (param: Param, count: CountParam) => string | null> = {
+  ...DISTRIBUTION_FAILURE_COPY,
   automaticInstallTerminalBusy: () =>
     translate(
       'updates.failure.automaticInstallTerminalBusy',

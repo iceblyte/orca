@@ -27,7 +27,8 @@ import { createUpdaterDiagnosticLogger } from '../linux-package/linux-package-in
 import { registerAutoUpdaterHandlers } from '../updater-events'
 import { getServeUpdateHandoffFailure } from '../serve-update-handoff'
 import { recordUpdaterLifecycle } from '../updater-lifecycle-diagnostics'
-import { UpdaterDownloadInstall } from './updater-download-install'
+import { UpdaterPortableInstall } from '../distribution/updater-portable-install'
+import { getInstallKind, isPortableDistribution } from '../../distribution/install-kind'
 import type { TeamRestartOptions } from './updater-required-restart'
 import { sameTeamUpdateRestartScope } from './team-update-restart-record'
 import { configureMacShipItScheduling } from '../mac-install/macos-shipit-scheduling'
@@ -60,7 +61,7 @@ export type UpdaterSetupOptions = {
   onBeforeQuitFailure?: PreQuitCleanupFailureMode
 }
 
-export class UpdaterSetup extends UpdaterDownloadInstall {
+export class UpdaterSetup extends UpdaterPortableInstall {
   checkForUpdates(): void {
     this.checkForUpdatesInBackground()
   }
@@ -197,6 +198,11 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
     }
 
     if (!app.isPackaged) {
+      return
+    }
+
+    if (isPortableDistribution(getInstallKind())) {
+      this.initializeDistributionUpdater({ lastUpdateCheckAt: opts?.getLastUpdateCheckAt?.() })
       return
     }
 

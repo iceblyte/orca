@@ -60,7 +60,17 @@ export const UPDATER_FAILURE_COPY = {
   // Only for two or more minutes; one minute uses rateLimitedInMinute.
   rateLimitedInMinutes: 'GitHub rate limit reached. Try again in about {{count}} minutes.',
   rateLimitedInMinutesSignedOut:
-    "GitHub rate limit reached. Try again in about {{count}} minutes, or run `gh auth login` so Orca can use your account's higher limit."
+    "GitHub rate limit reached. Try again in about {{count}} minutes, or run `gh auth login` so Orca can use your account's higher limit.",
+  scoopUpdateManaged:
+    'This Orca installation is managed by Scoop. Run `scoop update orca` to update it.',
+  portableUpdateUnreachable:
+    'Could not reach the portable update feed. Try again in a few minutes.',
+  portableUpdateHashMismatch:
+    'The downloaded portable update did not match the published SHA-256 checksum, so Orca did not install it. Try again.',
+  portableUpdateArchiveInvalid:
+    'The downloaded portable update archive is missing the expected Orca files. Try again.',
+  portableUpdateNotStaged: 'The portable update is no longer staged. Download the update again.',
+  portableUpdateApplyFailed: 'Could not start the portable update installer. Orca remains open.'
 } as const
 
 export type UpdaterFailureCode = keyof typeof UPDATER_FAILURE_COPY

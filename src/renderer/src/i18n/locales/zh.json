@@ -29120,6 +29120,10 @@
     },
     "wslMoveInstallHeld": "项目正在移到其 WSL 主机。移动完成后再安装更新",
     "wslMoveUndoInstallHeld": "项目正在从其 WSL 主机移回。完成后再安装更新",
+    "scoopManaged": {
+      "note": "此 Orca 安装由 Scoop 管理。请运行 `scoop update orca` 进行更新。",
+      "details": "版本 {{version}} 可用。请运行 `scoop update orca` 更新此 Scoop 安装。"
+    },
     "failure": {
       "automaticInstallTerminalBusy": "重启会结束部分终端会话。Orca 会在之后检查更新时重试",
       "macStagingTimeout": "macOS 仍在准备更新。如果长时间停留在此状态，请退出并重新打开 Orca",
@@ -29160,7 +29164,13 @@
       "runningInstancesCheckFailed": "无法检查是否有其他正在运行的 Orca 实例。Orca 将保持打开状态，请重试。如果检查持续失败，请关闭其他 Orca 实例和后台 orca serve 服务器，然后退出 Orca，让更新在退出时安装。完成后重新打开 Orca。",
       "serveRestartPrepareFailed": "无法准备受监管的服务器重启。Orca 将继续运行。",
       "serveNotSupervised": "此 orca serve 进程并非由支持更新的监管程序启动。请保持其运行，并通过对应的服务管理器更新 Orca。",
-      "serveUpdateIncomplete": "服务器更新未完成：{{reason}}"
+      "serveUpdateIncomplete": "服务器更新未完成：{{reason}}",
+      "scoopUpdateManaged": "此 Orca 安装由 Scoop 管理。请运行 `scoop update orca` 进行更新。",
+      "portableUpdateUnreachable": "无法连接便携版更新源。请几分钟后重试。",
+      "portableUpdateHashMismatch": "下载的便携版更新与发布的 SHA-256 校验和不匹配，Orca 未安装该更新。请重试。",
+      "portableUpdateArchiveInvalid": "下载的便携版更新压缩包缺少预期的 Orca 文件。请重试。",
+      "portableUpdateNotStaged": "便携版更新暂存已失效。请重新下载更新。",
+      "portableUpdateApplyFailed": "无法启动便携版更新安装程序。Orca 将保持打开状态。"
     },
     "automatic": {
       "downloading": "正在下载 Orca {{version}}…",

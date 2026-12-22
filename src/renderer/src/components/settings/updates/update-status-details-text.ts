@@ -58,11 +58,17 @@ export function detailsText(
         : null
     case 'externally-managed':
       return status.state === 'available'
-        ? t(
-            'auto.components.settings.GeneralUpdateSettingsSection.externallyManagedVersionAvailable',
-            'Version {{version}} is available. Update Orca through your system package manager — Orca cannot install this release itself.',
-            { version: status.version }
-          )
+        ? status.managedBy === 'scoop'
+          ? t(
+              'updates.scoopManaged.details',
+              'Version {{version}} is available. Run `scoop update orca` to update this Scoop installation.',
+              { version: status.version }
+            )
+          : t(
+              'auto.components.settings.GeneralUpdateSettingsSection.externallyManagedVersionAvailable',
+              'Version {{version}} is available. Update Orca through your system package manager — Orca cannot install this release itself.',
+              { version: status.version }
+            )
         : null
   }
 }

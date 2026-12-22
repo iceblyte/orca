@@ -10,8 +10,18 @@ function isAnimatedGif(url: string | undefined): boolean {
 }
 
 /** A package manager owns this install: the release is real but Orca can never apply it here. */
-function ExternallyManagedNote(): React.JSX.Element {
+function ExternallyManagedNote({ managedBy }: { managedBy?: 'scoop' }): React.JSX.Element {
   const t = useTranslate()
+  if (managedBy === 'scoop') {
+    return (
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        {t(
+          'updates.scoopManaged.note',
+          'This Orca installation is managed by Scoop. Run `scoop update orca` to update it.'
+        )}
+      </p>
+    )
+  }
   return (
     <p className="text-xs leading-relaxed text-muted-foreground">
       {t(
@@ -32,7 +42,8 @@ export function UpdateAvailableRichContent({
   onMediaLoad,
   onUpdate,
   onClose,
-  externallyManaged = false
+  externallyManaged = false,
+  managedBy
 }: {
   release: NonNullable<ChangelogData['release']>
   releasesBehind: number | null
@@ -44,6 +55,7 @@ export function UpdateAvailableRichContent({
   onUpdate: () => void
   onClose: () => void
   externallyManaged?: boolean
+  managedBy?: 'scoop'
 }): React.JSX.Element {
   const t = useTranslate()
   const showMedia =
@@ -102,7 +114,7 @@ export function UpdateAvailableRichContent({
         {t('auto.components.UpdateCard.aad383aecc', 'Release notes')}
       </button>
       {externallyManaged ? (
-        <ExternallyManagedNote />
+        <ExternallyManagedNote managedBy={managedBy} />
       ) : (
         <Button variant="default" size="sm" onClick={onUpdate} className="w-full cursor-pointer">
           {t('auto.components.UpdateCard.ec8fe71cfc', 'Update')}
@@ -117,13 +129,15 @@ export function UpdateAvailableSimpleContent({
   releaseUrl,
   onUpdate,
   onClose,
-  externallyManaged = false
+  externallyManaged = false,
+  managedBy
 }: {
   version: string
   releaseUrl?: string
   onUpdate: () => void
   onClose: () => void
   externallyManaged?: boolean
+  managedBy?: 'scoop'
 }): React.JSX.Element {
   const t = useTranslate()
   // The one-time tip carries the continuity note until seen; don't repeat it here.
@@ -143,7 +157,7 @@ export function UpdateAvailableSimpleContent({
         })}
       </p>
       {externallyManaged ? (
-        <ExternallyManagedNote />
+        <ExternallyManagedNote managedBy={managedBy} />
       ) : (
         reassuranceSeen && (
           <p className="text-xs leading-relaxed text-muted-foreground">
